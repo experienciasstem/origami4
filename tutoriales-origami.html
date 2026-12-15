@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoriales: mariposa y ballena · Experiencias STEM+</title>
+<meta name="claude:search" content="Página con dos videos tutoriales de origami, mariposa y ballena, uno al lado del otro. En pantallas angostas se ve uno por vez con botones para cambiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap">
+<style>
+  :root{--azul-osc:#1D3343;--azul:#035C80;--amarillo:#FFCD02;--gris:#e9edf1;--celeste:#e3f0f6}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent;font-family:"Archivo",Arial,sans-serif;color:var(--azul-osc)}
+  .wrap{max-width:1000px;margin:0 auto;padding:4px}
+  .tabs{display:none;gap:8px;margin-bottom:10px}
+  .tab{flex:1;font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:9px 12px;cursor:pointer;border:2px solid var(--azul);background:#fff;color:var(--azul)}
+  .tab[aria-selected="true"]{background:var(--azul);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .vid{margin:0}
+  .vid h2{display:inline-block;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--azul);background:var(--celeste);border-radius:20px;padding:4px 14px}
+  .marco{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--azul-osc)}
+  .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:600px){
+    .tabs{display:flex}
+    .grid{grid-template-columns:1fr}
+    .vid h2{display:none}
+    .vid[hidden]{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Elegí el tutorial">
+    <button class="tab" role="tab" id="t-mariposa" aria-controls="v-mariposa" aria-selected="true">Mariposa</button>
+    <button class="tab" role="tab" id="t-ballena" aria-controls="v-ballena" aria-selected="false">Ballena</button>
+  </div>
+  <div class="grid">
+    <figure class="vid" id="v-mariposa" role="tabpanel" aria-labelledby="t-mariposa">
+      <h2>Tutorial Mariposa</h2>
+      <div class="marco"><iframe src="https://www.youtube.com/embed/ufpQxMXubN8" title="Tutorial Mariposa" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </figure>
+    <figure class="vid" id="v-ballena" role="tabpanel" aria-labelledby="t-ballena">
+      <h2>Tutorial Ballena</h2>
+      <div class="marco"><iframe src="https://www.youtube.com/embed/NsBikYF4dMA" title="Tutorial Ballena" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </figure>
+  </div>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const angosto=window.matchMedia('(max-width:600px)');
+function mostrar(id){
+  tabs.forEach(t=>{const sel=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',sel);
+    const panel=document.getElementById(t.getAttribute('aria-controls'));
+    panel.hidden=angosto.matches&&!sel;});
+}
+tabs.forEach(t=>t.addEventListener('click',()=>mostrar(t.getAttribute('aria-controls'))));
+function actual(){const t=tabs.find(t=>t.getAttribute('aria-selected')==='true');return t.getAttribute('aria-controls');}
+angosto.addEventListener('change',()=>mostrar(actual()));
+mostrar('v-mariposa');
+</script>
+</body>
+</html>
